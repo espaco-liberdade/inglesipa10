@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 10: Quanto Disso? Falando Sobre Quantidades</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3, h4 { color: #2c3e50; }
+        h1 {
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: #2980b9;
+        }
+        h2 { border-left: 5px solid #3498db; padding-left: 10px; margin-top: 30px; }
+        
+        /* Navegação */
+        .nav-menu { text-align: center; margin: 20px 0; }
+        .btn-menu {
+            display: inline-block;
+            background-color: #34495e;
+            color: #ffffff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-menu:hover { background-color: #2c3e50; transform: translateY(-2px); }
+
+        /* Caixas de Texto */
+        .theme-intro {
+            background-color: #eaf2f8;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        .nota-gramatical, .nota-dica, .secao-exercicios, .tarefa-extra, .secao-gabarito {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .nota-dica { border-left-color: #16a085; background-color: #e8f8f5; }
+        .tarefa-extra { border-left-color: #9b59b6; background-color: #fbf6fd; }
+        .secao-gabarito { border-left-color: #2ecc71; background-color: #f0fff4; }
+
+        /* Tabelas */
+        .table-responsive-wrapper { overflow-x: auto; margin: 20px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #dcdcdc;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background-color: #34495e; color: #fff; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+
+        /* Estilos de Texto e IPA */
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #c0392b;
+            display: inline-block;
+            margin: 2px 0;
+        }
+        .ipa-phrase-block { display: block; margin-top: 5px; }
+        .character-portuguese-phonetics {
+            font-style: italic;
+            color: #27ae60;
+            display: block;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        .translation-line {
+            display: block;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 2px;
+        }
+        
+        /* Botões de Áudio */
+        .audio-link {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.3em;
+            color: #3498db;
+            vertical-align: middle;
+            transition: transform 0.2s;
+        }
+        .audio-link:hover { transform: scale(1.2); color: #2980b9; }
+        
+        .example-word { font-weight: bold; color: #2980b9; }
+        .fill-in-blank {
+            display: inline-block;
+            width: 100px;
+            border-bottom: 2px solid #7f8c8d;
+            text-align: center;
+            color: #2980b9;
+            font-weight: bold;
+        }
+        
+        /* Listas */
+        ul.no-bullets { list-style-type: none; padding: 0; }
+        ul.no-bullets li { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .exercise-list { list-style-type: decimal; padding-left: 20px; }
+        .exercise-list li { margin-bottom: 10px; }
+        .quiz-options { list-style-type: lower-alpha; padding-left: 20px; }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            table { font-size: 0.85em; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Superior -->
+        <div class="nav-menu">
+            <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu">⬅ Voltar ao Menu</a>
+        </div>
+
+        <h1>Aula 10: Quanto Disso? Falando Sobre Quantidades 🛒🔢<br>(How Much/Many? Talking About Quantities)</h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 10! 🛍️</p>
+            <p>Nesta aula, vamos aprender a expressar quantidades e a apontar para objetos, o que é super útil no dia a dia, especialmente em <strong>Compras no supermercado (frutas, vegetais, bebidas, alimentos em geral)</strong>. Vamos explorar os <strong>Quantificadores (Quantifiers)</strong> como "some", "any", "much", "many", "a lot of", "(a) few", "(a) little" e os <strong>Demonstrativos (Demonstratives)</strong> "this", "that", "these", "those". Prepare sua lista de compras imaginária! 🍎🥕🥛🍞</p>
+        </div>
+
+        <h2>10. Expressando Quantidades e Apontando Objetos</h2>
+
+        <section id="quantificadores-intro">
+            <h3>10.1 Quantificadores (Quantifiers): Expressando quantidade ⚖️</h3>
+            <p><strong>Quantificadores (Quantifiers)</strong> são palavras ou frases que usamos antes de um substantivo para indicar a quantidade ou o número de algo. Eles respondem a perguntas como "Quanto(s)?" ou "Quão pouco/muito?".</p>
+            <p>Alguns quantificadores são usados com substantivos contáveis (countable nouns - que podemos contar, como "apples", "books"), outros com substantivos incontáveis (uncountable nouns - que não podemos contar individualmente, como "water", "milk", "information"), e alguns com ambos.</p>
+        </section>
+
+        <section id="some-any">
+            <h3>10.2 "Some" e "Any": Para Afirmativas, Negativas e Perguntas 🤔</h3>
+            <p><strong>"Some"</strong> (<code>/sʌm/</code> - SÂM) e <strong>"any"</strong> (<code>/ˈeni/</code> - É-ni) são usados para indicar uma quantidade não especificada ou a ausência de algo.</p>
+
+            <h4>Uso de "Some":</h4>
+            <ul class="no-bullets">
+                <li><strong>Frases Afirmativas:</strong>
+                    <br>Ex: I need <span class="example-word">some</span> apples. <button onclick="playAudio('I need some apples')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Eu preciso de algumas maçãs.</strong>
+                    <br><span class="ipa-phrase-block"><code>/aɪ niːd sʌm ˈæplz/</code></span>
+                    <span class="character-portuguese-phonetics">(ÁI NÍID sâm É-põlz)</span>
+                </li>
+                <li><strong>Ofertas e Pedidos:</strong>
+                    <br>Ex: Would you like <span class="example-word">some</span> coffee? <button onclick="playAudio('Would you like some coffee?')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Você gostaria de um pouco de café?</strong>
+                    <br><span class="ipa-phrase-block"><code>/wʊd juː laɪk sʌm ˈkɔːfi/</code></span>
+                    <span class="character-portuguese-phonetics">(UÚD iúu LÁIK sâm CÓ-fi?)</span>
+                </li>
+            </ul>
+
+            <h4>Uso de "Any":</h4>
+            <ul class="no-bullets">
+                <li><strong>Frases Negativas:</strong>
+                    <br>Ex: I don't have <span class="example-word">any</span> bananas. <button onclick="playAudio('I don\'t have any bananas')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Eu não tenho nenhuma banana.</strong>
+                    <br><span class="ipa-phrase-block"><code>/aɪ doʊnt hæv ˈeni bəˈnænəz/</code></span>
+                    <span class="character-portuguese-phonetics">(ÁI DÔUNT RÉV É-ni bã-NÉ-nãz)</span>
+                </li>
+                <li><strong>Perguntas Gerais:</strong>
+                    <br>Ex: Do you have <span class="example-word">any</span> brothers? <button onclick="playAudio('Do you have any brothers?')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Você tem algum irmão?</strong>
+                    <br><span class="ipa-phrase-block"><code>/duː juː hæv ˈeni ˈbrʌðərz/</code></span>
+                    <span class="character-portuguese-phonetics">(DÚU iúu RÉV É-ni BRÂ-dhãrz?)</span>
+                </li>
+            </ul>
+
+            <h4>Frases com "Some" e "Any" (Tema: Supermercado)</h4>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Frase em Inglês</th>
+                            <th style="width: 50%;">Tradução, IPA & Simplificada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>We need <span class="example-word">some</span> bread and cheese. <button onclick="playAudio('We need some bread and cheese')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Nós precisamos de pão e queijo.</span>
+                                <code>/wiː niːd sʌm bred ænd tʃiːz/</code><br>
+                                <span class="character-portuguese-phonetics">(UÍI NÍID sâm BRÉD énd TCHÍIZ)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>I don't have <span class="example-word">any</span> cash with me. <button onclick="playAudio('I don\'t have any cash with me')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Eu não tenho dinheiro comigo.</span>
+                                <code>/aɪ doʊnt hæv ˈeni kæʃ wɪð miː/</code><br>
+                                <span class="character-portuguese-phonetics">(ÁI DÔUNT RÉV É-ni KÉSH uêDH MÍI)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Do you have <span class="example-word">any</span> fresh vegetables? <button onclick="playAudio('Do you have any fresh vegetables?')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Você tem algum legume fresco?</span>
+                                <code>/duː juː hæv ˈeni freʃ ˈvedʒtəblz/</code><br>
+                                <span class="character-portuguese-phonetics">(DÚU iúu RÉV É-ni FRÉSH VÉDJ-tã-bõlz?)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>She wants to buy <span class="example-word">some</span> fruit. <button onclick="playAudio('She wants to buy some fruit')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Ela quer comprar algumas frutas.</span>
+                                <code>/ʃiː wɑːnts tə baɪ sʌm fruːt/</code><br>
+                                <span class="character-portuguese-phonetics">(XÍI UÓNTS tã BÁI sâm FRÚUT)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>There isn't <span class="example-word">any</span> milk in the carton. <button onclick="playAudio('There isn\'t any milk in the carton')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Não tem leite na caixa.</span>
+                                <code>/ðer ˈɪznt ˈeni mɪlk ɪn ðə ˈkɑːrtn/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÉR Ê-zãnt É-ni MÊLK în dhã CÁR-tãn)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Can I have <span class="example-word">some</span> help with these bags? <button onclick="playAudio('Can I have some help with these bags?')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Posso ter uma ajuda com estas sacolas?</span>
+                                <code>/kæn aɪ hæv sʌm help wɪð ðiz bæɡz/</code><br>
+                                <span class="character-portuguese-phonetics">(KÉN ái RÉV sâm RÉLP uêDH DHÍIZ BÉGZ?)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>They bought <span class="example-word">some</span> cookies and juice. <button onclick="playAudio('They bought some cookies and juice')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Eles compraram biscoitos e suco.</span>
+                                <code>/ðeɪ bɔːt sʌm ˈkʊkiz ænd dʒuːs/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÊI BÓT sâm CÚ-kiiz énd DJÚUS)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>We don't need <span class="example-word">any</span> more sugar. <button onclick="playAudio('We don\'t need any more sugar')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Não precisamos de mais açúcar.</span>
+                                <code>/wiː doʊnt niːd ˈeni mɔːr ˈʃʊɡər/</code><br>
+                                <span class="character-portuguese-phonetics">(UÍI DÔUNT NÍID É-ni MÓR XÚ-gãr)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Is there <span class="example-word">any</span> rice on the shelf? <button onclick="playAudio('Is there any rice on the shelf?')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Tem arroz na prateleira?</span>
+                                <code>/ɪz ðer ˈeni raɪs ɑːn ðə ʃelf/</code><br>
+                                <span class="character-portuguese-phonetics">(ÊZ dhér É-ni RÁIS ón dhã XÉLF?)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Would you like <span class="example-word">some</span> water? <button onclick="playAudio('Would you like some water?')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Você gostaria de um pouco de água?</span>
+                                <code>/wʊd juː laɪk sʌm ˈwɔːtər/</code><br>
+                                <span class="character-portuguese-phonetics">(UÚD iúu LÁIK sâm UÓ-tãr?)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="much-many">
+            <h3>10.3 "Much" e "Many": Para Incontáveis e Contáveis 📊</h3>
+            <p><strong>"Much"</strong> e <strong>"many"</strong> são usados para falar sobre grandes quantidades.</p>
+            <ul>
+                <li><strong>Many:</strong> Usado com substantivos <strong>contáveis</strong> (plural).
+                    <br>Ex: There are <span class="example-word">many</span> apples. <button onclick="playAudio('There are many apples')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Há muitas maçãs.</strong>
+                </li>
+                <li><strong>Much:</strong> Usado com substantivos <strong>incontáveis</strong> (geralmente em negativas/interrogativas).
+                    <br>Ex: I don't have <span class="example-word">much</span> time. <button onclick="playAudio('I don\'t have much time')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Eu não tenho muito tempo.</strong>
+                </li>
+            </ul>
+        </section>
+
+        <section id="a-lot-of">
+            <h3>10.4 "A lot of/Lots of": O Coringa para Ambos 🃏</h3>
+            <p><strong>"A lot of"</strong> e <strong>"lots of"</strong> podem ser usados tanto com contáveis quanto incontáveis, geralmente em frases afirmativas.</p>
+            <ul class="no-bullets">
+                <li>Ex: There are <span class="example-word">a lot of</span> vegetables. <button onclick="playAudio('There are a lot of vegetables')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Há muitos vegetais.</strong>
+                </li>
+                <li>Ex: She drinks <span class="example-word">lots of</span> water. <button onclick="playAudio('She drinks lots of water')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Ela bebe muita água.</strong>
+                </li>
+            </ul>
+        </section>
+
+        <section id="few-little">
+            <h3>10.5 Pouco ou Alguns: "(A) few" e "(A) little" 🤏</h3>
+            <ul class="no-bullets">
+                <li><strong>A few:</strong> Contáveis. (Alguns, número pequeno mas suficiente).
+                    <br>Ex: I have <span class="example-word">a few</span> apples. <button onclick="playAudio('I have a few apples')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Eu tenho algumas maçãs.</strong>
+                </li>
+                <li><strong>Few:</strong> Contáveis. (Poucos, insuficiente).
+                    <br>Ex: <span class="example-word">Few</span> people came. <button onclick="playAudio('Few people came')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Poucas pessoas vieram.</strong>
+                </li>
+                <li><strong>A little:</strong> Incontáveis. (Um pouco, suficiente).
+                    <br>Ex: There is <span class="example-word">a little</span> milk. <button onclick="playAudio('There is a little milk')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Tem um pouco de leite.</strong>
+                </li>
+                <li><strong>Little:</strong> Incontáveis. (Pouco, insuficiente).
+                    <br>Ex: We have <span class="example-word">little</span> time. <button onclick="playAudio('We have little time')" class="audio-link">🔊</button>
+                    <br>Tradução: <strong>Temos pouco tempo.</strong>
+                </li>
+            </ul>
+        </section>
+
+        <section id="demonstrativos">
+            <h3>10.6 Apontando para as Coisas: Demonstrativos (This, That, These, Those) 👉</h3>
+            <p>Usados para indicar pessoas ou coisas específicas, variando por distância e número.</p>
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Demonstrativo & Uso</th>
+                            <th style="width: 35%;">Exemplo (Inglês)</th>
+                            <th style="width: 40%;">Tradução, IPA & Simplificada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>This</strong><br><em>(Singular, Perto)</em><br><code>/ðɪs/</code></td>
+                            <td><span class="example-word">This</span> apple looks fresh. <button onclick="playAudio('This apple looks fresh')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Esta maçã parece fresca.</span>
+                                <code>/ðɪs ˈæpl lʊks freʃ/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÊS É-põl LÚKS FRÉSH)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>That</strong><br><em>(Singular, Longe)</em><br><code>/ðæt/</code></td>
+                            <td><span class="example-word">That</span> cheese is expensive. <button onclick="playAudio('That cheese is expensive')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Aquele queijo é caro.</span>
+                                <code>/ðæt tʃiːz ɪz ɪkˈspensɪv/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÉT TCHÍIZ ÊZ êk-SPÉN-sêv)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>These</strong><br><em>(Plural, Perto)</em><br><code>/ðiːz/</code></td>
+                            <td><span class="example-word">These</span> bananas are ripe. <button onclick="playAudio('These bananas are ripe')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Estas bananas estão maduras.</span>
+                                <code>/ðiːz bəˈnænəz ɑːr raɪp/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÍIZ bã-NÉ-nãz ÁR RÁIP)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Those</strong><br><em>(Plural, Longe)</em><br><code>/ðoʊz/</code></td>
+                            <td><span class="example-word">Those</span> cookies look good. <button onclick="playAudio('Those cookies look good')" class="audio-link">🔊</button></td>
+                            <td>
+                                <span class="translation-line">Aqueles biscoitos parecem bons.</span>
+                                <code>/ðoʊz ˈkʊkiz lʊk ɡʊd/</code><br>
+                                <span class="character-portuguese-phonetics">(DHÔUZ CÚ-kiiz LÚK GÚD)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="vocabulario">
+            <h3>Vocabulário da Aula: Compras no Supermercado 📚</h3>
+            <p>Abaixo, a tabela otimizada com os exemplos traduzidos na mesma célula.</p>
+            <div class="table-responsive-wrapper">
+                <table class="vocab-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Item (PT)</th>
+                            <th style="width: 25%;">Inglês & Pronúncia</th>
+                            <th style="width: 55%;">Exemplo, Tradução & Áudio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Maçã(s)</td>
+                            <td><span class="example-word">Apple(s)</span><br><code>/ˈæpl(z)/</code><br><span class="character-portuguese-phonetics">(É-põl(z))</span></td>
+                            <td>
+                                I need some apples. <button onclick="playAudio('I need some apples')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Preciso de algumas maçãs.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Banana(s)</td>
+                            <td><span class="example-word">Banana(s)</span><br><code>/bəˈnænə(z)/</code><br><span class="character-portuguese-phonetics">(bã-NÉ-nã(z))</span></td>
+                            <td>
+                                These bananas are ripe. <button onclick="playAudio('These bananas are ripe')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Estas bananas estão maduras.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Laranja(s)</td>
+                            <td><span class="example-word">Orange(s)</span><br><code>/ˈɔːrɪndʒ(ɪz)/</code><br><span class="character-portuguese-phonetics">(Ó-rĩndj(êz))</span></td>
+                            <td>
+                                Do we have oranges? <button onclick="playAudio('Do we have oranges?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Temos laranjas?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Leite</td>
+                            <td><span class="example-word">Milk</span><br><code>/mɪlk/</code><br><span class="character-portuguese-phonetics">(MÊLK)</span></td>
+                            <td>
+                                I need a little milk. <button onclick="playAudio('I need a little milk')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Preciso de um pouco de leite.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Pão</td>
+                            <td><span class="example-word">Bread</span><br><code>/bred/</code><br><span class="character-portuguese-phonetics">(BRÉD)</span></td>
+                            <td>
+                                Let's buy some bread. <button onclick="playAudio('Let\'s buy some bread')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Vamos comprar pão.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Queijo</td>
+                            <td><span class="example-word">Cheese</span><br><code>/tʃiːz/</code><br><span class="character-portuguese-phonetics">(TCHÍIZ)</span></td>
+                            <td>
+                                Do you want cheese? <button onclick="playAudio('Do you want cheese?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Você quer queijo?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Água</td>
+                            <td><span class="example-word">Water</span><br><code>/ˈwɔːtər/</code><br><span class="character-portuguese-phonetics">(UÓ-tãr)</span></td>
+                            <td>
+                                Buy a lot of water. <button onclick="playAudio('Buy a lot of water')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Compre muita água.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Suco</td>
+                            <td><span class="example-word">Juice</span><br><code>/dʒuːs/</code><br><span class="character-portuguese-phonetics">(DJÚUS)</span></td>
+                            <td>
+                                Is there any juice? <button onclick="playAudio('Is there any juice?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Tem algum suco?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Arroz</td>
+                            <td><span class="example-word">Rice</span><br><code>/raɪs/</code><br><span class="character-portuguese-phonetics">(RÁIS)</span></td>
+                            <td>
+                                We don't have much rice. <button onclick="playAudio('We don\'t have much rice')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Não temos muito arroz.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Feijão</td>
+                            <td><span class="example-word">Beans</span><br><code>/biːnz/</code><br><span class="character-portuguese-phonetics">(BÍINZ)</span></td>
+                            <td>
+                                Buy a can of beans. <button onclick="playAudio('Buy a can of beans')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Compre uma lata de feijão.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Cenoura(s)</td>
+                            <td><span class="example-word">Carrot(s)</span><br><code>/ˈkærət(s)/</code><br><span class="character-portuguese-phonetics">(KÉ-rõt(s))</span></td>
+                            <td>
+                                We need a few carrots. <button onclick="playAudio('We need a few carrots')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Precisamos de algumas cenouras.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tomate(s)</td>
+                            <td><span class="example-word">Tomato(es)</span><br><code>/təˈmeɪtoʊ(z)/</code><br><span class="character-portuguese-phonetics">(tã-MÊI-tou(z))</span></td>
+                            <td>
+                                Tomatoes for the salad. <button onclick="playAudio('Tomatoes for the salad')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Tomates para a salada.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ovo(s)</td>
+                            <td><span class="example-word">Egg(s)</span><br><code>/eɡ(z)/</code><br><span class="character-portuguese-phonetics">(ÉG(Z))</span></td>
+                            <td>
+                                Aren't any eggs left. <button onclick="playAudio('There aren\'t any eggs left')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Não sobraram ovos.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Macarrão</td>
+                            <td><span class="example-word">Pasta</span><br><code>/ˈpɑːstə/</code><br><span class="character-portuguese-phonetics">(PÁS-tã)</span></td>
+                            <td>
+                                How much pasta? <button onclick="playAudio('How much pasta?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Quanto macarrão?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Cereal</td>
+                            <td><span class="example-word">Cereal</span><br><code>/ˈsɪriəl/</code><br><span class="character-portuguese-phonetics">(SÍ-ri-ãl)</span></td>
+                            <td>
+                                We don't have cereal. <button onclick="playAudio('We don\'t have cereal')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Não temos cereal.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Iogurte</td>
+                            <td><span class="example-word">Yogurt</span><br><code>/ˈjoʊɡərt/</code><br><span class="character-portuguese-phonetics">(IÔU-gãrt)</span></td>
+                            <td>
+                                She bought yogurt. <button onclick="playAudio('She bought yogurt')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Ela comprou iogurte.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Lista</td>
+                            <td><span class="example-word">Shopping list</span><br><code>/ˈʃɑːpɪŋ lɪst/</code><br><span class="character-portuguese-phonetics">(XÓ-pin LÊST)</span></td>
+                            <td>
+                                Do you have the list? <button onclick="playAudio('Do you have the list?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Você tem a lista?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Carrinho</td>
+                            <td><span class="example-word">Shopping cart</span><br><code>/ˈʃɑːpɪŋ kɑːrt/</code><br><span class="character-portuguese-phonetics">(XÓ-pin CÁRT)</span></td>
+                            <td>
+                                Find a shopping cart. <button onclick="playAudio('Find a shopping cart')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Encontre um carrinho.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Caixa</td>
+                            <td><span class="example-word">Checkout</span><br><code>/ˈtʃekaʊt/</code><br><span class="character-portuguese-phonetics">(TCHÉK-aut)</span></td>
+                            <td>
+                                Go to the checkout. <button onclick="playAudio('Go to the checkout')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Vá para o caixa.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Corredor</td>
+                            <td><span class="example-word">Aisle</span><br><code>/aɪl/</code><br><span class="character-portuguese-phonetics">(ÁI-õl)</span></td>
+                            <td>
+                                In aisle five. <button onclick="playAudio('In aisle five')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">No corredor cinco.</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Preço</td>
+                            <td><span class="example-word">Price</span><br><code>/praɪs/</code><br><span class="character-portuguese-phonetics">(PRÁIS)</span></td>
+                            <td>
+                                What's the price? <button onclick="playAudio('What\'s the price?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Qual é o preço?</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Desconto</td>
+                            <td><span class="example-word">Discount</span><br><code>/ˈdɪskaʊnt/</code><br><span class="character-portuguese-phonetics">(DÊS-caunt)</span></td>
+                            <td>
+                                Is there a discount? <button onclick="playAudio('Is there a discount?')" class="audio-link">🔊</button><br>
+                                <span class="translation-line">Tem desconto?</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="tarefa-extra">
+            <h4>Tarefa Extra: Reading and Comprehension</h4>
+            <h5>A Quick Trip to the Supermarket</h5>
+            <p>
+                I decided to make a big salad for dinner, but when I looked in my fridge, I realized I had very few ingredients. I only had a little lettuce and one tomato. "Okay," I thought, "I need to go to the supermarket." I quickly made a shopping list: some cucumbers, a few bell peppers, some onions, and a lot of spinach. I also needed some chicken, but I knew the store didn't have any organic chicken, so I would have to buy the regular kind.
+            </p>
+            <p>
+                At the supermarket, I grabbed a shopping cart and looked at my list. First, the vegetables. I found the produce section easily. "These cucumbers look fresh," I said to myself, putting a few in my cart. Then I looked for bell peppers. There were many red ones, but very few yellow ones. I prefer the yellow ones, but I took the red ones anyway. I couldn't find any red onions, which was disappointing. "Excuse me," I asked an employee, "do you have any red onions?" He pointed to a display far away. "Yes, we have some over there, next to those potatoes."
+            </p>
+            <p>
+                After getting the onions, I went to find the spinach. There was a lot of it, so I grabbed a big bag. Next was the chicken. I found the meat section and looked at the different packages. "How much is this package?" I wondered, looking for the price. It was a bit expensive, but I needed it for the recipe. Finally, I went to the checkout. The cashier was very friendly. "Did you find everything you were looking for?" she asked. "Almost everything," I replied. "You don't have any of that special salad dressing I like." It was a small problem. I knew I had a little olive oil at home, so I could make my own dressing. My shopping trip was a success.
+            </p>
+
+            <h4 style="margin-top: 25px;">Quiz</h4>
+            <p>According to the text, why was the narrator's shopping trip considered a success despite not finding everything?</p>
+            <ul class="quiz-options">
+                <li>a) Because they found many yellow bell peppers.</li>
+                <li>b) Because the cashier gave them a big discount.</li>
+                <li>c) Because they found all the main ingredients and could improvise the missing item.</li>
+                <li>d) Because the supermarket had a lot of organic chicken available.</li>
+                <li>e) Because they decided not to make the salad anymore.</li>
+            </ul>
+        </div>
+
+        <section id="continuar-aprendendo">
+            <h3>Como Continuar Aprendendo?</h3>
+            <div class="nota-gramatical" style="border-left-color: #27ae60; background-color: #e6f7ef;">
+                <h4 style="color:#27ae60;">Dicas para Dominar os Tópicos da Aula:</h4>
+                <ul class="exercise-list" style="list-style-type: disc;">
+                    <li><strong>Na Cozinha:</strong> Abra sua geladeira. Descreva o que você tem (e não tem) usando "some, any, a lot of, a few".</li>
+                    <li><strong>Fazendo Compras:</strong> Crie uma lista. Ao pegar os itens, use "This/These" (perto) e "That/Those" (longe).</li>
+                    <li><strong>Pergunte Quantidades:</strong> Ao cozinhar, pergunte: "Do we have many onions?" "How much sugar do we need?"</li>
+                    <li><strong>Role-play:</strong> Simule uma conversa no supermercado perguntando preços e localizações.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="exercicios">
+            <h3>Exercícios Práticos</h3>
+            <div class="secao-exercicios">
+                <h4>Parte 1: Escolha o Quantificador/Demonstrativo Correto</h4>
+                <p>Complete as frases com a opção correta entre parênteses.</p>
+                <ol class="exercise-list">
+                    <li>Do you have <span class="fill-in-blank"></span> (some / any) fresh milk?</li>
+                    <li>There isn't <span class="fill-in-blank"></span> (much / many) sugar left.</li>
+                    <li>I need to buy <span class="fill-in-blank"></span> (a few / a little) apples.</li>
+                    <li><span class="fill-in-blank"></span> (This / These) bananas look delicious. (perto, plural)</li>
+                    <li>We have <span class="fill-in-blank"></span> (a lot of / much) vegetables in the fridge.</li>
+                    <li>Can I have <span class="fill-in-blank"></span> (that / those) cookies, please? (longe, plural)</li>
+                    <li>There are only <span class="fill-in-blank"></span> (few / little) eggs in the box.</li>
+                    <li>She wants <span class="fill-in-blank"></span> (some / any) water. (afirmativa)</li>
+                    <li>How <span class="fill-in-blank"></span> (much / many) tomatoes do we need?</li>
+                    <li>I don't want <span class="fill-in-blank"></span> (some / any) onions.</li>
+                </ol>
+
+                <h4>Parte 2: No Supermercado (Diálogo)</h4>
+                <p>Complete o diálogo com: <em>some, any, a few, This, that, much, those</em>.</p>
+                <p><strong>You:</strong> Excuse me, where can I find <span class="fill-in-blank"></span> pasta?</p>
+                <p><strong>Attendant:</strong> It's in aisle 4, next to <span class="fill-in-blank"></span> sauces over there.</p>
+                <p><strong>You:</strong> Thanks! And do you have <span class="fill-in-blank"></span> fresh bread?</p>
+                <p><strong>Attendant:</strong> Yes, we have <span class="fill-in-blank"></span> loaves left. <span class="fill-in-blank"></span> one here is good.</p>
+                <p><strong>You:</strong> I'll take <span class="fill-in-blank"></span> one. How <span class="fill-in-blank"></span> is it?</p>
+            </div>
+        </section>
+
+        <section id="gabarito-aula">
+            <div class="secao-gabarito">
+                <h4>Gabarito das Questões</h4>
+                <p><strong>Tarefa Extra (Quiz):</strong> A resposta correta é a letra <strong>C</strong>.</p>
+                <p><strong>Parte 1:</strong> 1. any, 2. much, 3. a few, 4. These, 5. a lot of, 6. those, 7. few, 8. some, 9. many, 10. any.</p>
+                <p><strong>Parte 2:</strong> 1. some, 2. those, 3. any, 4. a few, 5. This, 6. that, 7. much.</p>
+            </div>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão</h3>
+            <p>Excelente trabalho na Aula 10! Você aprendeu a usar quantificadores e demonstrativos, ferramentas essenciais para compras e descrições do dia a dia.</p>
+            <p>Continue praticando! Na Aula 11, exploraremos o passado com o verbo "To Be". Até lá!</p>
+        </section>
+
+        <!-- Menu Inferior -->
+        <div class="nav-menu">
+            <a href="https://espaco-liberdade.github.io/inglesipa/" class="btn-menu">⬅ Voltar ao Menu</a>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de carregamento de vozes para compatibilidade mobile (Android/iOS)
+        let voices = [];
+        
+        function loadVoices() {
+            // Obtém a lista de vozes disponíveis no sistema
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        // O evento onvoiceschanged é disparado quando a lista de vozes é carregada/alterada
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Chamada inicial para tentar carregar vozes imediatamente
+        loadVoices();
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Interrompe qualquer fala em andamento para não sobrepor
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para didática
+                utterance.lang = 'en-US'; // Define o idioma base como fallback
+
+                // ESTRATÉGIA DE SELEÇÃO DE VOZ PARA MOBILE:
+                // 1. Tenta encontrar uma voz específica 'en-US' (Inglês Americano).
+                // 2. No Android, muitas vezes a voz se chama "Google US English" ou similar.
+                // 3. Se não achar US, tenta qualquer voz que comece com 'en' (Inglês Geral/Britânico).
+                
+                // Primeiro, garanta que temos vozes carregadas (caso o evento não tenha disparado antes)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+
+                const englishVoice = voices.find(voice => 
+                    voice.lang === 'en-US' && !voice.localService // Tenta priorizar vozes de alta qualidade (rede) se disponível
+                ) || voices.find(voice => 
+                    voice.lang === 'en-US'
+                ) || voices.find(voice => 
+                    voice.lang.startsWith('en')
+                );
+
+                // Se encontrou uma voz compatível, atribui explicitamente
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Seu navegador não suporta a tecnologia de áudio. Tente usar o Chrome ou Safari atualizado.");
+            }
+        }
+    </script>
+</body>
+</html>
